@@ -1,3 +1,6 @@
+from pystore_v03 import PyStore
+db = PyStore() # initialise outside loop so each command operates on same instance
+
 def parse_value(value_type, raw_value):
     normalised_value_type = value_type.lower()
 
@@ -33,18 +36,41 @@ while True:
         command = split_user_input_list[0].upper()
 
         if command == "EXIT" and len(split_user_input_list) == 1:
-            break
+            break # closes the CLI
         
         if command in ("GET", 'SET', 'DELETE'):
             if command == 'SET':
-        
-                if len(split_user_input_list) != 3:
-                    print("SET requires a Key and a Value: Expect SET KEY VALUE ")
-                else:
-                    print(f"Recognised {command} command")
-                    key = split_user_input_list[1]
-                    value = split_user_input_list[2]
+            # Accept SET KEY TYPE VALUE
+            # Also accept SET KEY none
                 
+                try:
+                    if len(split_user_input_list) == 4:
+                        key = split_user_input_list[1]
+                        value_type = split_user_input_list[2]
+                        raw_value = split_user_input_list[3]
+                        value = parse_value(value_type, raw_value)
+                        db.set_value(key, value)
+                        print("OK")
+
+                    elif len(split_user_input_list) == 3:
+                        key = split_user_input_list[1]
+                        raw_value = split_user_input_list[2]
+
+                        if raw_value.upper() is not "NONE":
+                            raise ValueError("A value and type are required, SET KEY TYPE VALUE. ")
+
+                        value = parse_value(raw_value, "")
+
+                        db.set_value(key, value)
+                        print("OK")
+
+                    else:
+                        print("SET requires a Key and a Value: Expect SET KEY TYPE VALUE for None values do not provide a type")
+
+                except (ValueError, KeyError) as error:
+                    print(f"Error: {error}")
+
+
             elif command == 'GET':
                 if len(split_user_input_list) != 2:
                     print('GET requires a key, no value required: Expect GET KEY')
