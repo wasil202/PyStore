@@ -38,7 +38,7 @@ while True:
         if command == "EXIT" and len(split_user_input_list) == 1:
             break # closes the CLI
         
-        if command in ("GET", 'SET', 'DELETE'):
+        if command in ("GET", 'SET', 'DELETE', 'SAVE', 'LOAD'):
             if command == 'SET':
             # Accept SET KEY TYPE VALUE
             # Also accept SET KEY none
@@ -56,7 +56,7 @@ while True:
                         key = split_user_input_list[1]
                         raw_value = split_user_input_list[2]
 
-                        if raw_value.upper() is not "NONE":
+                        if raw_value.upper() != "NONE":
                             raise ValueError("A value and type are required, SET KEY TYPE VALUE. ")
 
                         value = parse_value(raw_value, "")
@@ -72,20 +72,67 @@ while True:
 
 
             elif command == 'GET':
-                if len(split_user_input_list) != 2:
-                    print('GET requires a key, no value required: Expect GET KEY')
-                else:
-                    print(f"Recognised {command} command")
-                    key = split_user_input_list[1]
+                
+                try:
+                    if len(split_user_input_list) != 2:
+                        print('GET requires a key, no value required: Expect GET KEY')
+                    else:
+                        # print(f"Recognised {command} command")
+                        key = split_user_input_list[1]
+                        retrived_value = db.get_value(key)
+                        print(f"{retrived_value}")
+                except (KeyError) as error:
+                    print(f"Error: Key {key} is not found") 
 
-            
+
             elif command == "DELETE":
-                if len(split_user_input_list) != 2:
-                    print('DELETE reuires a key, no value required: Expect DELETE KEY')
-                else:
-                    print(f"Recognised {command} command")
-                    key = split_user_input_list[1]
+
+                try:
+                    if len(split_user_input_list) != 2:
+                        print('DELETE requires a key, no value required: Expect DELETE KEY')
+                    else:
+                        print(f"Recognised {command} command")
+                        key = split_user_input_list[1]
+                        db.delete_value(key)
+                        print("OK")
+                except(KeyError, ValueError) as error:
+                    print(f"Error: {error}")
             
+            elif command == "SAVE":
+
+                try:
+                    if len(split_user_input_list) != 2:
+                        print('SAVE requires a command in the format SAVE file.json ') # already found command so it must be the only entry
+                    else:
+                        filename = split_user_input_list[1]
+                        if filename.endswith('.json'):
+
+                            db.save(filename)
+                            print('Database saved')
+                        else:
+                            raise ValueError("The save file must be a json")
+                    
+                except (OSError, ValueError) as error:
+                    print(f"Error: {error}")
+            
+            elif command == 'LOAD':
+
+                try:
+                    if len(split_user_input_list) != 2:
+                        print('LOAD requires a comman in the format LOAD file.json')
+                    else:
+                        filename = split_user_input_list[1]
+                        if filename.endswith('.json'):
+                            db.load(filename)
+                            print("Database loaded")
+                        else:
+                            raise ValueError("The filename must be a json")
+                
+                except(OSError, ValueError) as error:
+                    print(f"Error: {error}")
+
+
+
         else:
             if command == 'EXIT':
                 print("To Exit just enter Exit with no other text")
