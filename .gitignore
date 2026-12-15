@@ -18,3 +18,12 @@ __pycache__/
 
 # PyStore generated operation logs
 log.json
+
+# Old versions
+pystore_v0.1/
+pystore_v02/
+
+# Practice Exercises
+calculator/
+exercises/
+object_oriented_programming/
