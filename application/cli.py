@@ -1,5 +1,4 @@
 from pystore_v03 import PyStore
-db = PyStore() # initialise outside loop so each command operates on same instance
 
 def parse_value(value_type, raw_value):
     normalised_value_type = value_type.lower()
@@ -24,6 +23,9 @@ def parse_value(value_type, raw_value):
 
 
 
+
+db = PyStore('pystore_log.json') # initialise outside loop so each command operates on same instance
+
 print("Welcome to PyStore!")
 
 user_input = "" 
@@ -38,7 +40,7 @@ while True:
         if command == "EXIT" and len(split_user_input_list) == 1:
             break # closes the CLI
         
-        if command in ("GET", 'SET', 'DELETE', 'SAVE', 'LOAD'):
+        if command in ("GET", 'SET', 'DELETE', 'SAVE', 'LOAD', 'RECOVER'):
             if command == 'SET':
             # Accept SET KEY TYPE VALUE
             # Also accept SET KEY none
@@ -119,7 +121,7 @@ while True:
 
                 try:
                     if len(split_user_input_list) != 2:
-                        print('LOAD requires a comman in the format LOAD file.json')
+                        print('LOAD requires the format LOAD file.json')
                     else:
                         filename = split_user_input_list[1]
                         if filename.endswith('.json'):
@@ -131,7 +133,17 @@ while True:
                 except(OSError, ValueError) as error:
                     print(f"Error: {error}")
 
-
+            elif command == 'RECOVER': # reconstructs the database from logs, different from loading the snapshot.
+                
+                try:
+                    if len(split_user_input_list) != 1:
+                        print('Recovery only requires the command RECOVER')
+                    else:
+                        db.recover()
+                        print("Database recovered")
+                
+                except(OSError, ValueError, TypeError) as error:
+                    print(f"Error: {error}")
 
         else:
             if command == 'EXIT':
