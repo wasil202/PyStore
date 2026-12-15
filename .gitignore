@@ -18,6 +18,7 @@ __pycache__/
 
 # PyStore generated operation logs
 log.json
+application/pystore_log.json
 
 # Old versions
 pystore_v0.1/
