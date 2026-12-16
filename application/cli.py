@@ -103,7 +103,7 @@ def main():
 
                     try:
                         if len(split_user_input_list) != 2:
-                            print('SAVE requires a command in the format SAVE file.json ') # already found command so it must be the only entry
+                            print('SAVE requires a command in the format SAVE file.json') # already found command so it must be the only entry
                         else:
                             filename = split_user_input_list[1]
                             if filename.endswith('.json'):
