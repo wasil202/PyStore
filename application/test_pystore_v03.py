@@ -788,8 +788,6 @@ def test_salvage_recovery_failure_preserves_state(tmp_path):
     assert db.get_value("Apple") == 13, "Failed salvage should not change stored data"
 
 
-
-
 def test_fsync_failure_preserves_memory(tmp_path):
     temp_path = tmp_path / "log.json"
     db = PyStore(temp_path )
@@ -813,24 +811,8 @@ def test_fsync_failure_preserves_memory(tmp_path):
 
     assert len(logs) == 2, "Both logs were added so this should have 2" 
 
-            
-
-
-
-
-
-
-
+        
 # source .venv/bin/activate
 # python3 -m pytest application/test_pystore_v03.py -v
 # @pytest.mark.skip(reason="Temprarily disabled during atomic save refactoring")
-'''
-To run all test files
-'''
-# python3 -m pytest -v
-
-'''
-To run just one test function
-'''
-# python3 -m pytest test_pystore_v03.py -v 
 

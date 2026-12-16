@@ -24,9 +24,6 @@ def append_record(filename, record):
         file.flush()
         os.fsync(file.fileno()) 
     
-
-
-
 def create_delete_record(key):
     message_content_dic = {}
     message_content_dic["operation"] = "DELETE"
@@ -50,18 +47,6 @@ def apply_record(database, record):
         if key in database:
             del database[key]
     
-
-
-'''
-{"operation": "SET", "key": "Alice", "value": 95}
-{"operation": "SET", "key": "Bob", "value": 88}
-{"operation": "SET", "key": "Alice", "value": 100}
-{"operation": "DELETE", "key": "Bob"}
-'''
-
-
-
-
 def replay_log(log_file_path):
     reconstructed_database_log = {}
     with open(log_file_path, "r", encoding='utf-8') as file:
@@ -71,11 +56,6 @@ def replay_log(log_file_path):
             apply_record(reconstructed_database_log, line_as_dictionary) 
 
     return reconstructed_database_log # returns the database log as a dictionary
-
-''' {"operation": "SET", "key": "Alice", "value": 95} Record Example
-'''
-
-
 
 def validate_record(record_dictionary):
     if not isinstance(record_dictionary, dict):
@@ -154,8 +134,6 @@ def get_final_line(file_path):
         return final_line
 
 
-
-
 def replay_valid_prefix(log_file_path):
     final_line_error = False
     previous_line= None
@@ -199,18 +177,3 @@ def replay_valid_prefix(log_file_path):
             apply_record(valid_records, final_record)
             return (valid_records, final_line_error)
 
-
-    
-
-
-# append_record(temp_path, create_set_record("Alice", 89))
-# append_record(temp_path, create_set_record("Bob", 109))    
-# append_record(temp_path, create_delete_record("Bob"))
-# append_record(temp_path, create_set_record("Tyler", 11)) 
-
-
-# recovered_log_dictionary = replay_log(temp_path)    
-
-# print(recovered_log_dictionary)
-
-# python3 operation_log.py

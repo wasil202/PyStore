@@ -99,31 +99,3 @@ class HashTable:
 
 
         self._table = new_bucket_array # Means the table has now been resized
-
-
-
-
-hashtable = HashTable(5)
-hashtable.set_value("bnanauihaihua", 2)
-hashtable.set_value("karp", 21)
-hashtable.set_value("alaiud", 213)
-hashtable.set_value("bna", 9)
-hashtable.set_value("bna", 10)
-hashtable.set_value("ban", 10)
-hashtable.set_value("bkarm", 10)
-
-
-hashtable.set_value("bkarm2", 10) # certain keys give an error but other ones don't
-hashtable.set_value("bn23a", 10)
-hashtable.set_value("bkar3m", 10)
-hashtable.set_value("aladldl12a", 10)
-
-
-hashtable.set_value("banana", 67)
-hashtable.set_value("apple", 97)
-
-
-
-# source .venv/bin/activate
-# python3 -m pytest -v
-# python3 hash_table.py

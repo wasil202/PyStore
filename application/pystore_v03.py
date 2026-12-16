@@ -176,4 +176,3 @@ class PyStore:
 
 # source .venv/bin/activate
 # python3 -m application.pystore_v03
-# c
