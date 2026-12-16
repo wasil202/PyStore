@@ -125,13 +125,35 @@ def test_cli_invalid_commands(monkeypatch, capsys, tmp_path):
     
     cli_print_log = capsys.readouterr().out.split('\n')
 
-    print(cli_print_log)
     assert 'Goodbye!' in cli_print_log
     assert 'Unknown command' in cli_print_log
     assert 'SAVE requires a command in the format SAVE file.json' in cli_print_log
     assert "Error: 'This key is not in the bucket'" in cli_print_log
     assert 'GET requires a key, no value required: Expect GET KEY' in cli_print_log
     assert "Error: invalid literal for int() with base 10: 'abc'" in cli_print_log
+
+
+
+def test_cli_failed_load_preserves_data(monkeypatch, capsys, tmp_path):
+
+    temp_log_path = tmp_path / 'log.json'
+    
+    commands = iter(['SET Cake int 95', 'LOAD missing.json', 'GET Cake', 'EXIT'])
+
+    monkeypatch.setattr(
+        'builtins.input',
+        lambda prompt: next(commands)
+    )
+
+    with patch('cli.PyStore', return_value = PyStore(temp_log_path)):
+        main()
+
+    cli_print_log = capsys.readouterr().out.split('\n')
+
+    assert any('No such file or directory' in line for line in cli_print_log)
+    assert '95' in cli_print_log
+    assert 'Goodbye!' in cli_print_log
+
 
 
 
