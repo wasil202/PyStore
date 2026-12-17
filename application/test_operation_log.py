@@ -6,7 +6,6 @@ from pathlib import Path
 
 
 
-
 def test_create_set_record():
     message_dictionary = create_set_record("apple", 80)
     assert message_dictionary["key"] == "apple"
@@ -379,19 +378,6 @@ def test_salvage_invalid_final_record(tmp_path):
 
     with pytest.raises(TypeError):
         replay_valid_prefix(temp_path)
-
-
-
-
-
-
-    
-
-
-
-
-
-
 
 
 # python3 -m pytest application/test_operation_log.py -v -s 
